@@ -18,7 +18,9 @@ Show this to the user, then immediately proceed to Step 2. The user reads and th
 
 ### 2. Spawn sub-agents
 
-Spawn 3+ sub-agents in parallel using the Agent tool. Each must produce a **radically different** interface for the deepened module.
+Delegate 3+ **radically different** interface designs to independent sub-agents using the current harness's supported sub-agent mechanism. Keep their prompts and contexts isolated, and don't require a provider-specific tool or role name.
+
+Launch the delegations in parallel when the harness supports concurrent sub-agents. If it supports independent sub-agents only sequentially, run them one after another without sharing proposals between them. If the harness has no sub-agent mechanism, state that the normal context isolation is unavailable before producing the designs as separate inline passes, and label the result as an inline fallback.
 
 Prompt each sub-agent with a separate technical brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each agent a different design constraint:
 

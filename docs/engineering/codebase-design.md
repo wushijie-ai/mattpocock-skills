@@ -32,6 +32,10 @@ Two checks do most of the work. The **deletion test**: imagine deleting the modu
 
 Callers and tests cross the same seam, so a well-placed interface gives tests something durable to aim at while the code underneath moves freely. That's why the vocabulary insists on **seam** (Feathers' term — a place you can change behaviour without editing there) over the overloaded "boundary," and why "interface" here means *every fact a caller must know*: signatures, yes, but also invariants, ordering, error modes, and performance — not just the type-level surface.
 
+## Design it twice
+
+When a chosen deepening opportunity needs a new interface, the supporting Design It Twice pattern delegates three or more radically different proposals to independent sub-agents. It keeps each technical brief and context isolated and runs them in parallel when the current harness supports it, so the first plausible interface does not win by default. Harnesses without parallel or sub-agent support use an explicit, labelled fallback instead of pretending the proposals were independently generated.
+
 ## Pulled out on purpose
 
 `codebase-design` is the **single source of truth** for the deep-module vocabulary, split out as its own model-invoked skill so anything can reach it. Other skills point at it rather than restating the words: [tdd](https://aihero.dev/skills-tdd) borrows it to place a seam before writing the test, [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) leans on it while restructuring existing code, and [to-spec](https://aihero.dev/skills-to-spec) speaks it when it sketches seams and deepening opportunities before writing a spec.
